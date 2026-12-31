@@ -1,11 +1,13 @@
 :root {
-  --ink: #191916;
-  --paper: #f8f6ef;
-  --muted: #59584f;
-  --line: #cbc8bc;
-  --surface: #edeae0;
+  --ink: #101010;
+  --paper: #f8f8f8;
+  --muted: #404040;
+  --line: #999;
+  --surface: #e9e9e9;
+  --serif: Baskerville, 'Times New Roman', serif;
+  --header: 96px;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.12' filter='url(%23n)' d='M0 0h175v175H0z'/%3E%3C/svg%3E");
   font:
     18px/1.5 'Host Grotesk Variable',
     sans-serif;
@@ -21,7 +23,7 @@ p {
   margin: 0;
 }
 .wrap {
-  width: min(89%, 1280px);
+  width: min(88%, 1220px);
   margin: auto;
 }
 a {
@@ -50,22 +52,17 @@ select {
 }
 button,
 .button {
-  border: 0;
-  transition:
-    transform 0.18s,
-    background 0.18s;
-}
-button:hover,
-.button:hover {
-  transform: translateY(-2px);
-}
-button:active,
-.button:active {
-  transform: translateY(1px);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
 }
 :focus-visible {
-  outline: 3px solid #406785;
-  outline-offset: 5px;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+::selection {
+  color: white;
+  background: black;
 }
 .skip {
   position: absolute;
@@ -90,8 +87,8 @@ nav,
   align-items: center;
 }
 header {
-  height: 88px;
-  border-bottom: 1px solid var(--line);
+  height: var(--header);
+  border-bottom: 2px solid;
   justify-content: space-between;
   position: relative;
   z-index: 2;
@@ -102,17 +99,13 @@ header a,
   text-decoration: none;
 }
 header a,
-.foot a,
-.actions a:not(.button) {
+.foot a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
-.brand {
-  font-size: 1.55rem;
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  gap: 10px;
+.brand img {
+  height: auto;
 }
 nav,
 .foot {
@@ -123,22 +116,25 @@ nav,
 .foot,
 .actions,
 .menu,
-#turn,
 .button {
-  font-size: 0.92rem;
-  font-weight: 520;
+  font-size: 0.96rem;
+  font-weight: 550;
 }
 nav a:hover,
-.source:hover,
 [aria-current='page'] {
   text-decoration: underline;
+  text-underline-offset: 0.45em;
+  text-decoration-thickness: 2px;
 }
 .source {
-  gap: 8px;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1.5px solid;
+  border-radius: 4px;
 }
 .menu {
   display: none;
-  background: none;
+  border: 0;
 }
 .hero,
 .feature {
@@ -148,8 +144,33 @@ nav a:hover,
   align-items: center;
 }
 .hero {
-  min-height: calc(100svh - 88px);
-  padding: 44px 0;
+  min-height: calc(100svh - var(--header));
+  grid-template-rows: 1fr auto;
+  row-gap: 0;
+}
+.intro {
+  padding: 48px 0;
+}
+.intro small,
+.note,
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.intro small {
+  color: var(--ink);
+  letter-spacing: 0.1em;
+}
+.intro small::before,
+.intro small::after {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+.intro small::after {
+  display: none;
 }
 small,
 .note,
@@ -167,116 +188,137 @@ h1,
 h2,
 h3,
 strong {
-  font-weight: 500;
-  line-height: 1.01;
-  letter-spacing: -0.055em;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(3.2rem, 6.85vw, 5.55rem);
-  margin: 30px 0;
-}
-em {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: -0.065em;
+  font-size: clamp(3rem, 8.15vw, 6.35rem);
+  margin: 28px 0;
+  line-height: 0.97;
 }
 p {
   color: var(--muted);
   max-width: 62ch;
 }
-.hero p:not(.note) {
-  max-width: 38ch;
-  font-size: clamp(1rem, 1.56vw, 1.23rem);
+.intro p:not(.note),
+.prose p:not(.status),
+.feature p,
+.listing p {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.75vw, 1.42rem);
+  line-height: 1.45;
+  color: var(--ink);
   text-wrap: pretty;
 }
+.intro p:not(.note) {
+  max-width: 41ch;
+}
 .actions {
-  gap: 28px;
+  gap: 16px;
   flex-wrap: wrap;
   margin: 36px 0 22px;
 }
 .button {
   background: var(--ink);
   color: var(--paper);
-  border-radius: 8px;
   display: inline-flex;
   justify-content: center;
-  gap: 22px;
-  padding: 14px 23px;
-  font-weight: 550;
+  gap: 20px;
+  padding: 13px 23px;
+  font-weight: 600;
 }
 .button span {
-  font-size: 1.23rem;
+  font-size: 1.3rem;
   line-height: 1;
 }
-.button:hover {
-  background: #393932;
+.button:where(:hover:not(:disabled)) {
+  background: #333;
 }
-.print {
-  container-type: size;
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #e4e0d4;
-  height: clamp(520px, calc(100svh - 176px), 790px);
-  display: grid;
-  place-items: center;
-  isolation: isolate;
+.button.outline {
+  background: transparent;
+  color: var(--ink);
 }
-.print svg {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.button.outline:hover,
+.pager button:hover,
+.source:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.note {
+  gap: 9px;
+}
+.note::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 #reader {
-  display: block;
-  width: min(64%, 410px);
-  max-width: calc(64cqh - 73px);
-  margin-bottom: 42px;
-  background: #292927;
-  color: #eeeee9;
-  border: 3px solid #11110f;
-  border-radius: 5.5% / 4%;
-  padding: 3% 3% 0;
-  box-shadow:
-    inset 0 1px 2px #99998f,
-    3px 4px 0 #111,
-    9px 22px 28px #332b2040;
+  width: 100%;
+  height: clamp(380px, 66svh, 595px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  mix-blend-mode: multiply;
 }
 #reader img {
-  display: block;
   width: 100%;
-  height: auto;
-  opacity: 0.94;
-  border: 1px solid #080807;
-  border-radius: 3px;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.1);
 }
-#reader span {
-  display: block;
-  padding: 4% 0;
-  letter-spacing: -0.03em;
-  font-size: 0.78rem;
+/* The simulator pages have a blank lower margin. */
+#reader img:not(:first-child) {
+  height: 118%;
+  object-position: top;
 }
-#turn {
-  position: absolute;
-  bottom: 6%;
-  left: 6%;
-  padding: 10px 20px;
-  background: var(--paper);
-  border-radius: 7px;
-  box-shadow: 0 2px 6px #27231820;
+.pager {
+  grid-column: 1 / -1;
+  border-top: 1px solid;
+  padding-block: 22px;
 }
-#turn span {
-  margin-left: 18px;
+.pager em {
+  font: italic 1.25rem var(--serif);
+}
+.pager progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  margin: 0 18px;
+  height: 4px;
+  background: #ccc;
+  border: none;
+}
+.pager progress::-moz-progress-bar {
+  background: var(--ink);
+}
+.pager progress::-webkit-progress-bar {
+  background: #ccc;
+}
+.pager progress::-webkit-progress-value {
+  background: var(--ink);
+}
+.pager output {
+  font: 0.85rem 'JetBrains Mono', monospace;
+  margin-right: 18px;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  min-height: 44px;
 }
 h2 {
   font-size: clamp(2.35rem, 5vw, 4rem);
   margin: 22px 0;
 }
 h3 {
-  font-size: 2rem;
+  font-size: 2.4rem;
   margin-bottom: 20px;
 }
 .listing,
@@ -284,7 +326,7 @@ h3 {
   padding-block: clamp(70px, 10vw, 145px);
 }
 .listing {
-  border-top: 1px solid var(--line);
+  border-top: 2px solid;
 }
 .rows,
 dl {
@@ -301,20 +343,13 @@ dl div:last-child {
   border-bottom: 1px solid var(--line);
 }
 .rows a:hover {
-  background: var(--surface);
+  background: var(--ink);
+  color: var(--paper);
 }
 .rows strong {
   flex: 1;
   font-size: 1.42rem;
   letter-spacing: -0.035em;
-}
-.rows span {
-  width: 26%;
-  color: var(--muted);
-}
-.rows small {
-  width: 24%;
-  font-size: 0.69rem;
 }
 .rows b {
   font-weight: 400;
@@ -327,7 +362,7 @@ dl div:last-child {
   max-width: 39ch;
 }
 .details {
-  border-left: 1px solid #afa999;
+  border-left: 1px solid var(--line);
   padding: 60px 0 60px 14%;
 }
 footer {
@@ -336,15 +371,15 @@ footer {
   padding: 62px 0;
 }
 footer strong {
-  font: italic clamp(3rem, 7vw, 6rem) Georgia;
-  letter-spacing: -0.063em;
+  font: italic clamp(3rem, 7vw, 6rem) var(--serif);
+  letter-spacing: -0.035em;
 }
 .foot {
   flex-wrap: wrap;
   margin: 34px 0 16px;
 }
 footer p {
-  color: #d1d1c9;
+  color: #ddd;
   font-size: 0.88rem;
 }
 .prose {
@@ -395,8 +430,8 @@ label {
 select {
   display: block;
   width: 100%;
-  border: 1px solid #88867f;
-  border-radius: 6px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
   padding: 12px;
   background: var(--paper);
   margin-top: 8px;
@@ -404,7 +439,6 @@ select {
 :disabled {
   opacity: 0.64;
   cursor: not-allowed;
-  transform: none !important;
 }
 .status {
   background: var(--surface);
@@ -422,56 +456,65 @@ progress {
   width: 100%;
   accent-color: var(--ink);
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-enter] {
-    animation: enter 0.42s ease-out;
+@media (min-width: 761px) and (max-height: 800px) {
+  :root {
+    --header: 80px;
   }
-  @keyframes enter {
-    from {
-      opacity: 0;
-      transform: translateY(7px);
-    }
-  }
-}
-@media (max-width: 980px) {
-  .actions {
-    gap: 15px;
+  .intro {
+    padding-block: 26px;
   }
   .hero h1 {
-    font-size: 7vw;
+    font-size: clamp(3rem, 8.15vw, 13svh);
+    margin: 20px 0;
+  }
+  .pager {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 1080px) {
+  .wrap {
+    width: 91%;
   }
   .hero {
-    gap: 4%;
+    column-gap: 3%;
   }
-  .print {
-    height: 550px;
+  .actions {
+    gap: 12px;
   }
-  #reader {
-    width: 74%;
+  .actions .button {
+    padding: 12px 16px;
+    gap: 10px;
   }
-  .rows small {
-    width: auto;
+  .note {
+    font-size: 0.65rem;
   }
-  .rows span {
-    width: 21%;
+  .brand img {
+    width: 144px;
+  }
+  nav {
+    gap: 20px;
   }
   .rows strong {
     font-size: 1.2rem;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   :root {
     font-size: 16px;
-  }
-  header {
-    height: 70px;
-  }
-  .brand {
-    font-size: 1.48rem;
+    --header: 72px;
   }
   .brand img {
-    width: 29px;
+    width: 130px;
   }
+  .actions .button {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .note {
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 760px) {
   nav {
     display: none;
   }
@@ -493,6 +536,7 @@ progress {
   .source {
     margin-left: auto;
     margin-right: 8px;
+    padding: 0 10px;
   }
   .hero,
   .feature,
@@ -501,57 +545,40 @@ progress {
     gap: 32px;
   }
   .hero {
-    padding-block: 34px;
-    min-height: auto;
+    gap: 0;
+    grid-template-rows: auto 1fr auto;
+  }
+  .intro {
+    padding: 24px 0 14px;
+  }
+  .intro small {
+    font-size: 0.7rem;
   }
   .hero h1 {
-    font-size: clamp(2.8rem, 13vw, 4.4rem);
-    margin: 16px 0;
-  }
-  .hero p:not(.note) {
-    font-size: 1.07rem;
+    font-size: clamp(3rem, 15vw, 5.2rem);
+    margin: 18px 0;
   }
   .actions {
-    margin: 20px 0 12px;
-    gap: 16px;
-  }
-  .actions .button {
-    padding: 11px 15px;
-    gap: 12px;
-  }
-  .note {
-    font-size: 0.68rem;
-  }
-  .print {
-    height: clamp(345px, 47svh, 520px);
+    margin: 20px 0 14px;
+    gap: 10px;
   }
   #reader {
-    width: min(62%, 280px);
-    max-width: calc(64cqh - 45px);
-    margin-bottom: 48px;
-    padding: 10px 10px 0;
+    height: clamp(275px, 36svh, 460px);
+    margin-bottom: 12px;
   }
-  #reader span {
-    font-size: 0.68rem;
+  .pager {
+    gap: 8px;
+    padding-block: 10px;
   }
-  #turn {
-    left: 4%;
-    bottom: 3%;
-    padding: 9px 12px;
+  .pager em {
+    font-size: 1.05rem;
   }
-  .rows a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 6px;
+  .pager output,
+  .pager progress {
+    margin: 0;
   }
-  .rows span,
-  .rows small {
-    grid-column: 1;
-    width: auto;
-  }
-  .rows b {
-    grid-column: 2;
-    grid-row: 1;
+  .pager button {
+    width: 44px;
   }
   .details {
     border: 0;
@@ -569,5 +596,70 @@ progress {
   }
   fieldset {
     gap: 16px;
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 4/5) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    text-align: center;
+  }
+  .intro {
+    padding: 5svh 0 2svh;
+  }
+  .hero h1 {
+    font-size: 9.6vw;
+    margin: 22px 0;
+  }
+  .hero br {
+    display: none;
+  }
+  .hero h1 em {
+    margin-left: 0.2em;
+  }
+  .intro small::after {
+    display: block;
+  }
+  .intro .note {
+    margin-inline: auto;
+  }
+  .intro p:not(.note) {
+    margin: auto;
+    max-width: 48ch;
+    text-wrap: balance;
+  }
+  .intro :is(small, .note, .actions) {
+    justify-content: center;
+  }
+  .intro .actions {
+    margin: 24px 0 16px;
+  }
+  #reader {
+    height: 45svh;
+  }
+}
+@media (max-width: 360px) {
+  .brand img {
+    width: 112px;
+  }
+  .actions .button {
+    padding-inline: 8px;
+    font-size: 0.88rem;
+  }
+  .intro {
+    padding-block: 16px 8px;
+  }
+  #reader {
+    margin-bottom: 4px;
+  }
+  .intro p:not(.note) {
+    font-size: 1.1rem;
+  }
+  .hero h1,
+  .intro .actions {
+    margin-block: 12px;
+  }
+  .pager > svg {
+    display: none;
   }
 }
